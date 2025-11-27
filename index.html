@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apex Design | Senior UI/UX Designer</title>
+    <meta name="description" content="Portfolio of a world-class UI/UX Designer specialized in scaling brands." />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Playfair Display', 'serif'],
+            },
+            colors: {
+              brand: {
+                50: '#fff7ed',
+                100: '#ffedd5',
+                200: '#fed7aa',
+                300: '#fdba74',
+                400: '#fb923c',
+                500: '#f97316',
+                600: '#ea580c', // Primary Orange/Red
+                700: '#c2410c',
+                800: '#9a3412',
+                900: '#7c2d12',
+                950: '#431407',
+              }
+            },
+            animation: {
+              'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            },
+            keyframes: {
+              fadeInUp: {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              }
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      body {
+        background-color: #050505;
+        color: #ffffff;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .glow-text {
+        text-shadow: 0 0 20px rgba(234, 88, 12, 0.3);
+      }
+      
+      /* Reveal Animation Classes */
+      .reveal {
+        opacity: 0;
+        transform: translateY(3rem); /* translate-y-12 */
+        transition: all 1s ease-out;
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* FAQ Accordion Transitions */
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-black text-white selection:bg-brand-500 selection:text-white overflow-x-hidden font-sans">
+    
+    <!-- Header -->
+    <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent py-6">
+      <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+        <a href="#" class="flex items-center gap-2 group">
+          <div class="p-2 bg-white/10 rounded-full group-hover:bg-brand-600 transition-colors">
+            <i data-lucide="rocket" class="w-5 h-5 text-white"></i>
+          </div>
+          <span class="font-bold text-xl tracking-tight">Apex<span class="text-gray-400 font-normal">Design</span></span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-1 bg-white/5 px-2 py-1.5 rounded-full border border-white/10 backdrop-blur-sm">
+          <a href="#about" class="text-sm font-medium text-gray-400 hover:text-white hover:bg-white/10 px-4 py-2 rounded-full transition-all">About</a>
+          <a href="#process" class="text-sm font-medium text-gray-400 hover:text-white hover:bg-white/10 px-4 py-2 rounded-full transition-all">Process</a>
+          <a href="#work" class="text-sm font-medium text-gray-400 hover:text-white hover:bg-white/10 px-4 py-2 rounded-full transition-all">Work</a>
+          <a href="#testimonials" class="text-sm font-medium text-gray-400 hover:text-white hover:bg-white/10 px-4 py-2 rounded-full transition-all">Testimonials</a>
+          <a href="#comparison" class="text-sm font-medium text-gray-400 hover:text-white hover:bg-white/10 px-4 py-2 rounded-full transition-all">Comparison</a>
+          <a href="#faq" class="text-sm font-medium text-gray-400 hover:text-white hover:bg-white/10 px-4 py-2 rounded-full transition-all">FAQs</a>
+        </nav>
+
+        <div class="hidden md:block">
+          <button onclick="window.location.href='#contact'" class="inline-flex items-center justify-center rounded-full font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 focus:ring-offset-black disabled:opacity-50 disabled:cursor-not-allowed bg-brand-600 hover:bg-brand-500 text-white shadow-lg shadow-brand-900/20 hover:shadow-brand-600/40 px-4 py-2 text-sm">
+            Book a Call
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 text-white hover:bg-white/10 rounded-lg">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Menu Overlay -->
+      <div id="mobile-menu" class="hidden absolute top-full left-0 right-0 bg-neutral-900 border-b border-white/10 p-6 flex-col gap-4 shadow-2xl animate-fade-in-up">
+        <a href="#about" class="text-lg font-medium text-gray-300 hover:text-brand-500 mobile-link">About</a>
+        <a href="#process" class="text-lg font-medium text-gray-300 hover:text-brand-500 mobile-link">Process</a>
+        <a href="#work" class="text-lg font-medium text-gray-300 hover:text-brand-500 mobile-link">Work</a>
+        <a href="#testimonials" class="text-lg font-medium text-gray-300 hover:text-brand-500 mobile-link">Testimonials</a>
+        <a href="#comparison" class="text-lg font-medium text-gray-300 hover:text-brand-500 mobile-link">Comparison</a>
+        <a href="#faq" class="text-lg font-medium text-gray-300 hover:text-brand-500 mobile-link">FAQs</a>
+        <button onclick="window.location.href='#contact'" class="w-full mt-4 inline-flex items-center justify-center rounded-full font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 focus:ring-offset-black bg-brand-600 hover:bg-brand-500 text-white shadow-lg shadow-brand-900/20 hover:shadow-brand-600/40 px-6 py-3 text-base">
+          Book a Call
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden" id="about">
+        <!-- Background Ambience -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-brand-600/20 rounded-full blur-[120px] -z-10 animate-pulse-slow"></div>
+        <div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-black via-black/80 to-transparent -z-10"></div>
+
+        <div class="max-w-5xl mx-auto px-6 text-center relative z-10">
+          
+          <!-- Social Proof Badge -->
+          <div class="reveal w-full flex justify-center mb-8">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm">
+              <div class="flex -space-x-2">
+                <img src="./austin.jpg" alt="Austin" class="w-6 h-6 rounded-full border border-black object-cover" />
+                <img src="./miranda.jpg" alt="Miranda" class="w-6 h-6 rounded-full border border-black object-cover" />
+                <img src="https://picsum.photos/32/32?random=14" alt="User" class="w-6 h-6 rounded-full border border-black" />
+              </div>
+              <div class="flex items-center gap-1">
+                <span class="text-yellow-500 text-xs">★★★★★</span>
+                <span class="text-xs text-gray-300 font-medium">businesses scaled</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main Heading -->
+          <div class="reveal w-full" style="transition-delay: 100ms;">
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-semibold tracking-tight mb-8 leading-[1.05] space-y-5">
+              <span class="flex items-center justify-center gap-3 text-xs md:text-sm uppercase tracking-[0.6em] text-brand-200/80">
+                <span aria-hidden="true" class="hidden sm:block h-px w-10 bg-gradient-to-r from-transparent via-brand-300/30 to-brand-300/70"></span>
+                Web design philosophy
+                <span aria-hidden="true" class="hidden sm:block h-px w-10 bg-gradient-to-l from-transparent via-brand-300/30 to-brand-300/70"></span>
+              </span>
+              <span class="relative block text-transparent bg-gradient-to-r from-white via-brand-100 to-brand-400 bg-clip-text drop-shadow-[0_15px_35px_rgba(255,255,255,0.15)]">
+                Simplicity is power.
+                <span
+                  aria-hidden="true"
+                  class="absolute inset-x-6 -bottom-6 h-8 bg-gradient-to-r from-brand-500/20 via-white/10 to-brand-300/30 blur-3xl rounded-full"
+                ></span>
+              </span>
+              <span class="relative block text-transparent bg-gradient-to-r from-brand-50 via-gray-100 to-brand-300 bg-clip-text drop-shadow-[0_10px_30px_rgba(255,255,255,0.1)]">
+                Design is clarity.
+              </span>
+            </h1>
+          </div>
+
+          <!-- Subheading -->
+          <div class="reveal w-full" style="transition-delay: 200ms;">
+            <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+              I craft high-performance websites and digital experiences that blend aesthetics with psychology to drive real business growth.
+            </p>
+          </div>
+
+          <!-- CTAs -->
+          <div class="reveal w-full" style="transition-delay: 300ms;">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <button class="w-full sm:w-auto group inline-flex items-center justify-center rounded-full font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 focus:ring-offset-black bg-brand-600 hover:bg-brand-500 text-white shadow-lg shadow-brand-900/20 hover:shadow-brand-600/40 px-8 py-4 text-lg">
+                Start Your Project 
+                <i data-lucide="arrow-right" class="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+              </button>
+              <a
+                href="https://www.tiktok.com/@jaykeeapexdesign?_r=1&_t=ZS-91ipqGySxFZ"
+                target="_blank"
+                rel="noreferrer"
+                class="w-full sm:w-auto group inline-flex items-center justify-center rounded-full font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 focus:ring-offset-black border border-white/20 hover:border-white text-white bg-transparent hover:bg-white/5 px-8 py-4 text-lg"
+              >
+                <i data-lucide="play-circle" class="mr-2 w-4 h-4 group-hover:text-brand-500 transition-colors"></i>
+                View Showreel
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Decorative Grid Floor -->
+        <div 
+          class="absolute bottom-0 w-full h-[300px] border-t border-white/5 opacity-30"
+          style="background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 40px 40px; mask-image: linear-gradient(to bottom, transparent, black); -webkit-mask-image: linear-gradient(to bottom, transparent, black);"
+        ></div>
+      </section>
+
+      <!-- Partners -->
+      <section class="py-12 border-y border-white/5 bg-black/50">
+        <div class="max-w-7xl mx-auto px-6">
+          <p class="text-center text-sm text-gray-500 mb-8 uppercase tracking-widest">Tools that shape every build</p>
+          <div class="flex flex-wrap justify-center items-center gap-12 md:gap-24 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+             <span class="text-xl md:text-2xl font-serif font-bold text-white hover:text-brand-500 transition-colors cursor-default">Figma</span>
+             <span class="text-xl md:text-2xl font-serif font-bold text-white hover:text-brand-500 transition-colors cursor-default">Framer</span>
+             <span class="text-xl md:text-2xl font-serif font-bold text-white hover:text-brand-500 transition-colors cursor-default">HTML / CSS</span>
+             <span class="text-xl md:text-2xl font-serif font-bold text-white hover:text-brand-500 transition-colors cursor-default">TypeScript</span>
+             <span class="text-xl md:text-2xl font-serif font-bold text-white hover:text-brand-500 transition-colors cursor-default">AI Agents</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comparison Section -->
+      <section id="comparison" class="py-24 md:py-32 relative">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="reveal w-full">
+            <div class="text-center mb-16">
+              <span class="text-brand-500 font-medium tracking-wider text-sm uppercase">The Difference</span>
+              <h2 class="text-3xl md:text-5xl font-bold mt-4 mb-6">Why visionary brands <br/>choose Apex Design</h2>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-8 items-center">
+            <!-- Others Card -->
+            <div class="reveal w-full glass-card p-8 rounded-2xl md:translate-x-4 opacity-70 scale-95 border-white/5" style="transition-delay: 200ms;">
+              <h3 class="text-xl font-medium text-gray-400 mb-6 text-center">Typical Agencies</h3>
+              <div class="space-y-4">
+                <div class="flex items-center justify-between py-3 border-b border-white/5 last:border-0">
+                  <span class="text-gray-500 text-sm">Strategic UX Research</span>
+                  <i data-lucide="x" class="w-5 h-5 text-gray-700"></i>
+                </div>
+                <div class="flex items-center justify-between py-3 border-b border-white/5 last:border-0">
+                  <span class="text-gray-500 text-sm">Conversion-Focused Design</span>
+                  <i data-lucide="x" class="w-5 h-5 text-gray-700"></i>
+                </div>
+                <div class="flex items-center justify-between py-3 border-b border-white/5 last:border-0">
+                  <span class="text-gray-500 text-sm">Full Responsive Development</span>
+                  <i data-lucide="check" class="w-5 h-5 text-gray-600"></i>
+                </div>
+                <div class="flex items-center justify-between py-3 border-b border-white/5 last:border-0">
+                  <span class="text-gray-500 text-sm">Post-Launch Optimization</span>
+                  <i data-lucide="x" class="w-5 h-5 text-gray-700"></i>
+                </div>
+                <div class="flex items-center justify-between py-3 border-b border-white/5 last:border-0">
+                  <span class="text-gray-500 text-sm">Direct Access to Designer</span>
+                  <i data-lucide="x" class="w-5 h-5 text-gray-700"></i>
+                </div>
+                <div class="flex items-center justify-between py-3 border-b border-white/5 last:border-0">
+                  <span class="text-gray-500 text-sm">Cookie-cutter Templates</span>
+                  <i data-lucide="check" class="w-5 h-5 text-gray-600"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Us Card -->
+            <div class="reveal w-full relative bg-neutral-900/80 p-8 rounded-2xl border border-brand-500/30 shadow-[0_0_50px_-12px_rgba(234,88,12,0.2)] md:-translate-x-4 z-10" style="transition-delay: 400ms;">
+               <!-- Glow effect inside card -->
+               <div class="absolute top-0 right-0 w-32 h-32 bg-brand-600/10 blur-2xl rounded-full -z-10"></div>
+              
+              <div class="flex items-center justify-center gap-2 mb-6">
+                 <div class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></div>
+                 <h3 class="text-xl font-bold text-white tracking-wide">Apex Design</h3>
+              </div>
+
+              <div class="space-y-4">
+                <div class="flex items-center justify-between py-3 border-b border-white/10 last:border-0">
+                  <span class="text-sm text-gray-200">Strategic UX Research</span>
+                  <div class="bg-brand-500/20 p-1 rounded-full"><i data-lucide="check" class="w-4 h-4 text-brand-500"></i></div>
+                </div>
+                <div class="flex items-center justify-between py-3 border-b border-white/10 last:border-0">
+                  <span class="text-sm text-gray-200">Conversion-Focused Design</span>
+                  <div class="bg-brand-500/20 p-1 rounded-full"><i data-lucide="check" class="w-4 h-4 text-brand-500"></i></div>
+                </div>
+                <div class="flex items-center justify-between py-3 border-b border-white/10 last:border-0">
+                  <span class="text-sm text-gray-200">Full Responsive Development</span>
+                  <div class="bg-brand-500/20 p-1 rounded-full"><i data-lucide="check" class="w-4 h-4 text-brand-500"></i></div>
+                </div>
+                <div class="flex items-center justify-between py-3 border-b border-white/10 last:border-0">
+                  <span class="text-sm text-gray-200">Post-Launch Optimization</span>
+                  <div class="bg-brand-500/20 p-1 rounded-full"><i data-lucide="check" class="w-4 h-4 text-brand-500"></i></div>
+                </div>
+                <div class="flex items-center justify-between py-3 border-b border-white/10 last:border-0">
+                  <span class="text-sm text-gray-200">Direct Access to Designer</span>
+                  <div class="bg-brand-500/20 p-1 rounded-full"><i data-lucide="check" class="w-4 h-4 text-brand-500"></i></div>
+                </div>
+                <div class="flex items-center justify-between py-3 border-b border-white/10 last:border-0">
+                  <span class="text-sm text-gray-500 line-through">Cookie-cutter Templates</span>
+                  <i data-lucide="x" class="w-5 h-5 text-red-900/50"></i>
+                </div>
+              </div>
+              
+              <div class="mt-8 text-center">
+                 <p class="text-xs text-brand-400/80 uppercase tracking-widest font-semibold mb-2">Guaranteed Results</p>
+                 <div class="h-1 w-full bg-neutral-800 rounded-full overflow-hidden">
+                    <div class="h-full w-full bg-gradient-to-r from-brand-700 to-brand-500"></div>
+                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Process Section -->
+      <section id="process" class="py-24 bg-neutral-950">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="grid md:grid-cols-2 gap-16 items-center">
+            <div class="reveal">
+               <h2 class="text-4xl md:text-6xl font-bold leading-tight">
+                 A proven process <br />
+                 <span class="text-gray-600">for digital dominance.</span>
+               </h2>
+               <p class="mt-6 text-lg text-gray-400 max-w-md">
+                 Stop guessing. We use a data-driven framework to build products that actually work.
+               </p>
+            </div>
+
+            <div class="grid gap-8">
+              <!-- Step 1 -->
+              <div class="reveal w-full" style="transition-delay: 0ms;">
+                <div class="flex gap-6 group">
+                  <div class="flex-shrink-0">
+                    <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-brand-600 group-hover:border-brand-500 transition-all duration-300">
+                      <i data-lucide="search" class="w-6 h-6 text-gray-400 group-hover:text-white"></i>
+                    </div>
+                  </div>
+                  <div>
+                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-brand-500 transition-colors">Discovery & Strategy</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">We dive deep into your business goals, user needs, and market landscape to build a solid foundation.</p>
+                  </div>
+                </div>
+              </div>
+              <!-- Step 2 -->
+              <div class="reveal w-full" style="transition-delay: 100ms;">
+                <div class="flex gap-6 group">
+                  <div class="flex-shrink-0">
+                    <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-brand-600 group-hover:border-brand-500 transition-all duration-300">
+                      <i data-lucide="pen-tool" class="w-6 h-6 text-gray-400 group-hover:text-white"></i>
+                    </div>
+                  </div>
+                  <div>
+                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-brand-500 transition-colors">Visual Design</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Crafting high-fidelity, pixel-perfect interfaces that embody your brand and delight users.</p>
+                  </div>
+                </div>
+              </div>
+              <!-- Step 3 -->
+              <div class="reveal w-full" style="transition-delay: 200ms;">
+                <div class="flex gap-6 group">
+                  <div class="flex-shrink-0">
+                    <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-brand-600 group-hover:border-brand-500 transition-all duration-300">
+                      <i data-lucide="code" class="w-6 h-6 text-gray-400 group-hover:text-white"></i>
+                    </div>
+                  </div>
+                  <div>
+                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-brand-500 transition-colors">Development</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Translating designs into responsive, blazing-fast code using modern frameworks.</p>
+                  </div>
+                </div>
+              </div>
+              <!-- Step 4 -->
+              <div class="reveal w-full" style="transition-delay: 300ms;">
+                <div class="flex gap-6 group">
+                  <div class="flex-shrink-0">
+                    <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-brand-600 group-hover:border-brand-500 transition-all duration-300">
+                      <i data-lucide="rocket" class="w-6 h-6 text-gray-400 group-hover:text-white"></i>
+                    </div>
+                  </div>
+                  <div>
+                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-brand-500 transition-colors">Launch & Scale</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Deploying your site and monitoring performance to ensure maximum conversion.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Portfolio Section -->
+      <section id="work" class="py-24">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+            <div class="reveal">
+              <h2 class="text-3xl md:text-5xl font-bold">Selected Works</h2>
+            </div>
+            <div class="reveal" style="transition-delay: 100ms;">
+              <a href="#" class="hidden md:flex items-center gap-2 text-brand-500 hover:text-brand-400 transition-colors mt-4 md:mt-0">
+                View all projects <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-8">
+            <!-- Project 1 -->
+            <div class="reveal w-full" style="transition-delay: 0ms;">
+              <div class="group cursor-pointer">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-6">
+                  <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors z-10"></div>
+                  <img src="https://picsum.photos/800/600?random=1" alt="FinTech Dashboard" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
+                  <div class="absolute top-4 right-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <div class="bg-white text-black p-3 rounded-full">
+                      <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <span class="text-brand-500 text-sm font-medium mb-2 block">SaaS / UI Design</span>
+                  <h3 class="text-2xl font-bold mb-2 group-hover:text-gray-300 transition-colors">FinTech Dashboard</h3>
+                  <p class="text-gray-400 text-sm">A comprehensive financial analytics platform for enterprise clients.</p>
+                </div>
+              </div>
+            </div>
+            <!-- Project 2 -->
+            <div class="reveal w-full" style="transition-delay: 150ms;">
+              <div class="group cursor-pointer">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-6">
+                  <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors z-10"></div>
+                  <img src="https://picsum.photos/800/600?random=2" alt="E-Commerce Rebrand" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
+                  <div class="absolute top-4 right-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <div class="bg-white text-black p-3 rounded-full">
+                      <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <span class="text-brand-500 text-sm font-medium mb-2 block">Web Design / UX</span>
+                  <h3 class="text-2xl font-bold mb-2 group-hover:text-gray-300 transition-colors">E-Commerce Rebrand</h3>
+                  <p class="text-gray-400 text-sm">Increasing conversion rates by 140% for a luxury fashion retailer.</p>
+                </div>
+              </div>
+            </div>
+            <!-- Project 3 -->
+            <div class="reveal w-full" style="transition-delay: 300ms;">
+              <div class="group cursor-pointer">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-6">
+                  <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors z-10"></div>
+                  <img src="https://picsum.photos/800/600?random=3" alt="Health App Interface" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
+                  <div class="absolute top-4 right-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <div class="bg-white text-black p-3 rounded-full">
+                      <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <span class="text-brand-500 text-sm font-medium mb-2 block">Mobile App</span>
+                  <h3 class="text-2xl font-bold mb-2 group-hover:text-gray-300 transition-colors">Health App Interface</h3>
+                  <p class="text-gray-400 text-sm">Simplifying patient-doctor communication through intuitive mobile design.</p>
+                </div>
+              </div>
+            </div>
+            <!-- Project 4 -->
+            <div class="reveal w-full" style="transition-delay: 450ms;">
+              <div class="group cursor-pointer">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-6">
+                  <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors z-10"></div>
+                  <img src="https://picsum.photos/800/600?random=4" alt="AI Startup Landing" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
+                  <div class="absolute top-4 right-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <div class="bg-white text-black p-3 rounded-full">
+                      <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <span class="text-brand-500 text-sm font-medium mb-2 block">Web Development</span>
+                  <h3 class="text-2xl font-bold mb-2 group-hover:text-gray-300 transition-colors">AI Startup Landing</h3>
+                  <p class="text-gray-400 text-sm">Launching the future of generative AI with a high-impact web presence.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="mt-12 text-center md:hidden">
+            <div class="reveal">
+               <a href="#" class="inline-flex items-center gap-2 text-brand-500 font-medium">
+                 View all projects <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+               </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section id="testimonials" class="py-24 md:py-32 bg-neutral-900/40 border-y border-white/5">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="reveal w-full text-center mb-16">
+            <span class="text-brand-500 font-medium tracking-wider text-sm uppercase">Client stories</span>
+            <h2 class="text-3xl md:text-5xl font-bold mt-4 mb-6">Testimonials</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">
+              Clear communication, fast delivery, and interfaces that feel effortless to use. Here’s what teams say after launch.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-6">
+            <!-- Testimonial 1 -->
+            <div class="reveal w-full glass-card rounded-2xl p-8 flex flex-col gap-6 transition-transform duration-500 hover:-translate-y-2 hover:shadow-[0_25px_80px_rgba(0,0,0,0.7)]" style="transition-delay: 0ms;">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                  <img src="https://i.pravatar.cc/100?img=32" alt="Jordan Lee" class="w-12 h-12 rounded-full border border-white/10 object-cover" />
+                  <div>
+                    <p class="font-semibold">Jordan Lee</p>
+                    <p class="text-sm text-gray-400">CMO, Northwind Digital</p>
+                  </div>
+                </div>
+                <span class="text-yellow-400 text-sm">★★★★★</span>
+              </div>
+              <p class="text-gray-300 leading-relaxed">
+                “Jaykee turned a cluttered landing page into a calm, focused experience. Conversions jumped and our team finally feels proud sharing the site.”
+              </p>
+            </div>
+
+            <!-- Testimonial 2 -->
+            <div class="reveal w-full glass-card rounded-2xl p-8 flex flex-col gap-6 transition-transform duration-500 hover:-translate-y-2 hover:shadow-[0_25px_80px_rgba(0,0,0,0.7)]" style="transition-delay: 150ms;">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                  <img src="https://i.pravatar.cc/100?img=15" alt="Mira Patel" class="w-12 h-12 rounded-full border border-white/10 object-cover" />
+                  <div>
+                    <p class="font-semibold">Mira Patel</p>
+                    <p class="text-sm text-gray-400">Founder, Solstice Labs</p>
+                  </div>
+                </div>
+                <span class="text-yellow-400 text-sm">★★★★★</span>
+              </div>
+              <p class="text-gray-300 leading-relaxed">
+                “The handoff from Figma to code was pixel-perfect. Animations feel smooth, not flashy — exactly the level of polish we needed for launch.”
+              </p>
+            </div>
+
+            <!-- Testimonial 3 -->
+            <div class="reveal w-full glass-card rounded-2xl p-8 flex flex-col gap-6 transition-transform duration-500 hover:-translate-y-2 hover:shadow-[0_25px_80px_rgba(0,0,0,0.7)]" style="transition-delay: 300ms;">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                  <img src="https://i.pravatar.cc/100?img=5" alt="Andrés Romero" class="w-12 h-12 rounded-full border border-white/10 object-cover" />
+                  <div>
+                    <p class="font-semibold">Andrés Romero</p>
+                    <p class="text-sm text-gray-400">Head of Product, Lumen AI</p>
+                  </div>
+                </div>
+                <span class="text-yellow-400 text-sm">★★★★★</span>
+              </div>
+              <p class="text-gray-300 leading-relaxed">
+                “We shipped faster than expected. The component system Jaykee designed makes new pages feel consistent — and the micro-interactions keep users engaged.”
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+    <!-- Footer -->
+    <footer id="contact" class="relative pt-32 pb-12 overflow-hidden">
+      <!-- Background Glow -->
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-brand-900/20 rounded-full blur-[100px] -z-10 pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="glass-card rounded-3xl p-12 md:p-20 text-center border border-white/10 relative overflow-hidden">
+           <!-- CTA Content -->
+           <div class="relative z-10">
+             <div class="reveal w-full">
+               <h2 class="text-4xl md:text-6xl font-bold mb-6">Ready to scale your brand?</h2>
+               <p class="text-xl text-gray-400 mb-10 max-w-2xl mx-auto">
+                 Book a free discovery call. We'll discuss your goals, audit your current site, and map out a path to growth.
+               </p>
+               <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                 <button class="w-full sm:w-auto inline-flex items-center justify-center rounded-full font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 focus:ring-offset-black bg-brand-600 hover:bg-brand-500 text-white shadow-lg shadow-brand-900/20 hover:shadow-brand-600/40 px-8 py-4 text-lg">
+                   Book a 15-min Call
+                 </button>
+                 <button class="w-full sm:w-auto inline-flex items-center justify-center rounded-full font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 focus:ring-offset-black border border-white/20 hover:border-white text-white bg-transparent hover:bg-white/5 px-8 py-4 text-lg">
+                   Send an Email
+                 </button>
+               </div>
+             </div>
+           </div>
+        </div>
+
+        <div class="mt-24 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-xl">Apex<span class="text-gray-400 font-normal">Design</span></span>
+          </div>
+
+          <div class="flex gap-6">
+            <a href="#" class="text-gray-500 hover:text-white transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+            <a href="#" class="text-gray-500 hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+            <a href="#" class="text-gray-500 hover:text-white transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+            <a href="#" class="text-gray-500 hover:text-white transition-colors"><i data-lucide="mail" class="w-5 h-5"></i></a>
+          </div>
+
+          <div class="text-sm text-gray-600">
+            © 2024 Apex Design. All rights reserved.
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+      // Initialize Lucide Icons
+      lucide.createIcons();
+
+      // Mobile Menu Logic
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+      const mobileMenuIcon = mobileMenuBtn.querySelector('svg'); // Lucide replaces i with svg
+
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        mobileMenu.classList.toggle('flex');
+        
+        // Simple icon toggle handling would require re-rendering or class swapping, 
+        // but for simplicity we keep the menu icon or swap if needed.
+        // Re-running createIcons on dynamic content might be needed if we swapped icons in DOM.
+      });
+
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenu.classList.remove('flex');
+        });
+      });
+
+      // Header Scroll Effect
+      const header = document.getElementById('main-header');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 20) {
+          header.classList.add('bg-black/80', 'backdrop-blur-md', 'border-b', 'border-white/5', 'py-4');
+          header.classList.remove('bg-transparent', 'py-6');
+        } else {
+          header.classList.remove('bg-black/80', 'backdrop-blur-md', 'border-b', 'border-white/5', 'py-4');
+          header.classList.add('bg-transparent', 'py-6');
+        }
+      });
+
+      // Scroll Reveal Animation
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.1
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.reveal').forEach(el => {
+        observer.observe(el);
+      });
+
+    </script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
